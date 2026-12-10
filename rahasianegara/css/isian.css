@@ -1,0 +1,486 @@
+.album-main {
+  padding-top: 56px;
+  padding-bottom: 48px;
+  transition:
+    opacity 320ms var(--ease-calm),
+    transform 320ms var(--ease-calm);
+}
+
+.album-main.is-leaving {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.album-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: end;
+  gap: 32px;
+}
+
+.album-title {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5.2vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.album-lead {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 32rem;
+}
+
+.album-section {
+  margin-top: 72px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.section-meta {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.star-card {
+  padding: 16px;
+  border-radius: 20px;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(14px);
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Bingkai vertikal khusus foto utama Farez (720x1280) biar nggak kepotong */
+.star-card__photo {
+  height: 440px;
+  padding: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #080C15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.star-card__photo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.member-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.star-card__body {
+  padding: 8px 12px 8px 0;
+}
+
+.star-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.parents-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.member-card {
+  padding: 16px;
+  border-radius: 20px;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+}
+
+.member-card__photo {
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--bg-raised);
+}
+
+.member-card__body {
+  padding: 20px 8px 8px;
+}
+
+.member-role {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #3BB4F0;
+}
+
+.member-date {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.member-name {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.member-name--lg {
+  font-size: 2.25rem;
+}
+
+.member-desc {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.reel-viewer {
+  padding: 20px;
+  border-radius: 20px;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(14px);
+}
+
+.reel-stage {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Pakai contain supaya foto vertikal (9:16) dan mendatar (4:3) sama-sama utuh */
+.reel-frame {
+  position: relative;
+  height: 460px;
+  padding: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #080C15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reel-frame img,
+.reel-frame video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: opacity 220ms var(--ease-calm);
+}
+
+.reel-frame [hidden] {
+  display: none;
+}
+
+.reel-frame img.is-switching,
+.reel-frame video.is-switching {
+  opacity: 0.35;
+}
+
+.reel-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: rgba(5, 6, 11, 0.82);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  backdrop-filter: blur(8px);
+}
+
+.reel-story {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 4px;
+  gap: 24px;
+}
+
+.reel-index {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--warm-orange);
+  margin-bottom: 10px;
+}
+
+.reel-title {
+  font-family: var(--font-serif);
+  font-size: 2.125rem;
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.reel-note {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.reel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reel-toggle-btn {
+  min-width: 96px;
+}
+
+.month-picker {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 8px;
+}
+
+.month-btn {
+  height: 40px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 150ms var(--ease-calm),
+    color 150ms var(--ease-calm);
+}
+
+.month-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.month-btn.is-active {
+  background-color: var(--electric-blue);
+  color: #05060B;
+  font-weight: 600;
+}
+
+.letter-card {
+  padding: 36px 32px;
+  border-radius: 20px;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(14px);
+}
+
+.letter-title {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.875rem, 3.6vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.letter-body {
+  margin-top: 20px;
+  max-width: 66ch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.975rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.letter-sign {
+  margin-top: 24px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--warm-orange);
+}
+
+.scroll-end-trigger {
+  margin-top: 80px;
+  padding: 32px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.scroll-end-trigger__text {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  transition: color 200ms var(--ease-calm);
+}
+
+.scroll-end-trigger.is-opening .scroll-end-trigger__text {
+  color: var(--warm-orange);
+}
+
+.scroll-end-trigger__bar {
+  width: 144px;
+  height: 4px;
+  border-radius: 4px;
+  background-color: var(--bg-raised);
+  overflow: hidden;
+}
+
+.scroll-end-trigger__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background-color: var(--warm-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-calm);
+}
+
+.scroll-end-trigger.is-opening .scroll-end-trigger__fill {
+  transform: scaleX(1);
+  transition: transform 950ms linear;
+}
+
+.album-footer {
+  padding-top: 16px;
+  padding-bottom: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.music-fab[hidden] {
+  display: none !important;
+}
+
+.music-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background-color: var(--bg-raised);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(14px);
+  transition:
+    background-color 150ms var(--ease-calm),
+    color 150ms var(--ease-calm),
+    transform 150ms var(--ease-calm);
+}
+
+.music-fab:hover {
+  background-color: var(--bg-hover);
+}
+
+.music-fab:active {
+  transform: scale(0.97);
+}
+
+.music-fab.is-playing {
+  background-color: var(--warm-orange);
+  color: #05060B;
+}
+
+@media (max-width: 860px) {
+  .album-hero,
+  .star-card,
+  .parents-grid,
+  .reel-stage,
+  .journal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .star-card__body {
+    padding: 8px 8px 12px;
+  }
+
+  .album-section {
+    margin-top: 56px;
+  }
+
+  .journal-layout {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .album-main {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  /* Pakai contain supaya foto vertikal (9:16) dan mendatar (4:3) sama-sama utuh */
+.reel-frame {
+    height: 380px;
+    padding: 8px;
+  }
+
+  /* Bingkai vertikal khusus foto utama Farez (720x1280) biar nggak kepotong */
+.star-card__photo {
+    height: 400px;
+  }
+
+  .month-picker {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .journal-card {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 20px;
+  }
+
+  .album-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

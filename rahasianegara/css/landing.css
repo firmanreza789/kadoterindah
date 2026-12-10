@@ -1,0 +1,76 @@
+/* Halaman timer penuh di tengah layar, tanpa elemen tambahan */
+.time-screen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 420ms var(--ease-calm),
+    transform 420ms var(--ease-calm);
+}
+
+.time-screen.is-leaving {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.time-row {
+  width: 100%;
+  max-width: 720px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.time-box {
+  padding: 32px 20px;
+  border-radius: 20px;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.time-box--sec {
+  background-color: rgba(251, 111, 77, 0.16);
+}
+
+.time-num {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.time-box--sec .time-num {
+  color: var(--warm-orange);
+}
+
+.time-unit {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #4CC0FA;
+}
+
+.time-box--sec .time-unit {
+  color: var(--warm-orange);
+}
+
+@media (max-width: 560px) {
+  .time-row {
+    max-width: 360px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .time-box {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+}
