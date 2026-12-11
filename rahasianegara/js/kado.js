@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const ASCII_RAMP = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ";
+  const ASCII_RAMP = '@%#*+=-:. ';
   const RAMP_LEN = ASCII_RAMP.length;
 
   const canvas = document.getElementById('ascii-portrait-canvas');
@@ -20,11 +20,11 @@
   let cells = [];
   let cols = 0;
   let rows = 0;
-  let cellW = 5.2;
-  let cellH = 8.4;
+  let cellW = 2.6;
+  let cellH = 4.2;
   let logicalWidth = 680;
   let logicalHeight = 740;
-  let fontSizePx = 8.3;
+  let fontSizePx = 4.8;
 
   let revealStart = performance.now();
   let asciiReadyToReveal = false;
@@ -190,10 +190,10 @@
       targetW = targetH * activeAspect;
     }
 
-       const isCompact = availW < 500;
-    cellW = isCompact ? 3.1 : 3.4;
-    cellH = isCompact ? 5.0 : 5.4;
-    fontSizePx = isCompact ? 5.2 : 5.6;
+    const isCompact = availW < 500;
+    cellW = isCompact ? 2.4 : 2.6;
+    cellH = isCompact ? 3.8 : 4.2;
+    fontSizePx = isCompact ? 4.4 : 4.8;
 
     cols = Math.max(44, Math.floor(targetW / cellW));
     rows = Math.max(40, Math.floor(targetH / cellH));
@@ -252,7 +252,8 @@
         cb *= ca;
 
         const lum = (0.299 * cr + 0.587 * cg + 0.114 * cb) / 255;
-        const liftedLum = Math.pow(lum, 0.92);
+        const contrastLum = Math.min(1, Math.max(0, (lum - 0.06) * 1.18));
+        const liftedLum = Math.pow(contrastLum, 0.95);
 
         const rampIdx = Math.min(
           RAMP_LEN - 1,
