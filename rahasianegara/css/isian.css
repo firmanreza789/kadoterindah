@@ -14,7 +14,7 @@
 .album-hero {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  align-items: end;
+  align-items: start;
   gap: 32px;
 }
 
@@ -29,6 +29,7 @@
 }
 
 .album-lead {
+  padding-top: 40px;
   font-size: 1rem;
   line-height: 1.65;
   color: var(--text-secondary);
@@ -434,9 +435,12 @@
   .album-hero,
   .star-card,
   .parents-grid,
-  .reel-stage,
-  .journal-layout {
+  .reel-stage {
     grid-template-columns: 1fr;
+  }
+
+  .album-lead {
+    padding-top: 0;
   }
 
   .star-card__body {
@@ -446,10 +450,6 @@
   .album-section {
     margin-top: 56px;
   }
-
-  .journal-layout {
-    gap: 20px;
-  }
 }
 
 @media (max-width: 600px) {
@@ -458,14 +458,12 @@
     padding-bottom: 40px;
   }
 
-  /* Pakai contain supaya foto vertikal (9:16) dan mendatar (4:3) sama-sama utuh */
-.reel-frame {
+  .reel-frame {
     height: 380px;
     padding: 8px;
   }
 
-  /* Bingkai vertikal khusus foto utama Farez (720x1280) biar nggak kepotong */
-.star-card__photo {
+  .star-card__photo {
     height: 400px;
   }
 
@@ -473,10 +471,8 @@
     grid-template-columns: repeat(6, 1fr);
   }
 
-  .journal-card {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 16px 20px;
+  .letter-card {
+    padding: 24px 20px;
   }
 
   .album-footer {

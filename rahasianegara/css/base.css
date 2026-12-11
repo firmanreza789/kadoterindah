@@ -53,8 +53,15 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   color-scheme: dark;
   background-color: var(--bg-midnight);
+}
+
+/* Cegah browser HP (Samsung Internet/Chrome) memperbesar paragraf otomatis di mode desktop */
+p {
+  max-height: 999999px;
 }
 
 body {
