@@ -190,10 +190,10 @@
       targetW = targetH * activeAspect;
     }
 
-    const isCompact = availW < 500;
-    cellW = isCompact ? 4.8 : 5.2;
-    cellH = isCompact ? 7.8 : 8.4;
-    fontSizePx = isCompact ? 7.6 : 8.3;
+       const isCompact = availW < 500;
+    cellW = isCompact ? 3.1 : 3.4;
+    cellH = isCompact ? 5.0 : 5.4;
+    fontSizePx = isCompact ? 5.2 : 5.6;
 
     cols = Math.max(44, Math.floor(targetW / cellW));
     rows = Math.max(40, Math.floor(targetH / cellH));
@@ -252,7 +252,7 @@
         cb *= ca;
 
         const lum = (0.299 * cr + 0.587 * cg + 0.114 * cb) / 255;
-        const liftedLum = Math.pow(lum, 0.84);
+        const liftedLum = Math.pow(lum, 0.92);
 
         const rampIdx = Math.min(
           RAMP_LEN - 1,
