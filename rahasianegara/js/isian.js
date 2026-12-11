@@ -6,7 +6,7 @@
     { nomor: '01', tipe: 'img', src: 'assets/1.jpeg', judul: 'Minggu pertama di rumah', catatan: 'Kerjaannya masih tidur, menyusu, terus pulas lagi. Seisi rumah ikut punya jam bangun baru setiap malam.' },
     { nomor: '02', tipe: 'img', src: 'assets/2.jpeg', judul: 'Mulai kenal suara', catatan: 'Kalau diajak ngobrol pelan dari dekat, matanya mulai lama memperhatikan dan sesekali balas senyum tipis.' },
     { nomor: '03', tipe: 'img', src: 'assets/3.jpeg', judul: 'Angkat kepala sebentar', catatan: 'Waktu ditengkurapkan di kasur, lehernya mulai kuat menahan kepala biarpun belum bertahan lama.' },
-    { nomor: '04', tipe: 'img', src: 'assets/4.jpeg', judul: 'Miring dan balik badan', catatan: 'Udah bisa guling sendiri ke samping, tangannya juga mulai aktif narik kain apa saja di dekatnya.' },
+    { nomor: '04', tipe: 'img', src: 'assets/4.jpg', judul: 'Miring dan balik badan', catatan: 'Udah bisa guling sendiri ke samping, tangannya juga mulai aktif narik kain apa saja di dekatnya.' },
     { nomor: '05', tipe: 'img', src: 'assets/5.jpeg', judul: 'Mulai ramai ngoceh', catatan: 'Pagi hari di kamar jadi jauh lebih berisik karena Farez mulai hobi keluarin suara-suara baru sambil ketawa.' },
     { nomor: '06', tipe: 'img', src: 'assets/6.jpeg', judul: 'Makan bubur pertama', catatan: 'Percobaan makan pertama di kursi kecil. Lebih banyak yang menempel di pipi sama baju daripada yang tertelan.' },
     { nomor: '07', tipe: 'img', src: 'assets/7.jpeg', judul: 'Duduk makin anteng', catatan: 'Udah mulai betah duduk sambil pegang mainan, nggak gampang oleng lagi seperti bulan sebelumnya.' },
