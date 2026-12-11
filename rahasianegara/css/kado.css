@@ -4,7 +4,6 @@ body.theme-darkroom {
     radial-gradient(ellipse 58% 52% at 86% 84%, rgba(251, 111, 77, 0.32) 0%, rgba(251, 111, 77, 0.11) 48%, transparent 76%),
     radial-gradient(ellipse 46% 42% at 50% 48%, rgba(251, 111, 77, 0.10) 0%, rgba(2, 148, 218, 0.08) 52%, transparent 78%),
     #05060B;
-  background-attachment: fixed;
   color: #F4F6FA;
   min-height: 100vh;
 }
@@ -46,18 +45,19 @@ body.theme-darkroom {
   display: none !important;
 }
 
+/* Pakai warna solid tanpa backdrop-filter agar tidak berkedip di GPU browser HP saat mengetik */
 .term-window {
   width: 100%;
   max-width: 520px;
   border-radius: 16px;
-  background-color: rgba(11, 16, 27, 0.82);
-  backdrop-filter: blur(18px);
+  background-color: #0C101A;
   overflow: hidden;
+  transform: translateZ(0);
 }
 
 .term-head {
   padding: 12px 16px;
-  background-color: rgba(18, 25, 42, 0.88);
+  background-color: #12192A;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -94,15 +94,13 @@ body.theme-darkroom {
 }
 
 .term-line {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: block;
 }
 
 .term-prompt {
   color: #4CC0FA;
   font-weight: 500;
+  margin-right: 8px;
 }
 
 .term-cmd {
@@ -114,6 +112,8 @@ body.theme-darkroom {
   display: inline-block;
   width: 8px;
   height: 15px;
+  margin-left: 2px;
+  vertical-align: middle;
   border-radius: 2px;
   background-color: var(--warm-orange);
   animation: cursorBlink 900ms steps(2, start) infinite;
@@ -205,8 +205,7 @@ body.theme-darkroom {
     font-size: 0.78rem;
   }
 
-  /* Transparan penuh biar karakter ASCII langsung menyatu sama latar tiga warna */
-.kado-poster {
+  .kado-poster {
     padding: 8px 8px 20px;
   }
 
